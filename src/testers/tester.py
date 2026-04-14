@@ -27,3 +27,14 @@ class Tester:
         pred_idx = int(pred.item())
         pred_label = self.idx_to_class.get(pred_idx, str(pred_idx))
         return pred_label, float(conf.item())
+    
+class TesterV2:
+    def __init__(self, model, weights_path, loader, transforms, device):
+        self.model = model
+        self.loader = loader
+        self.transforms = transforms
+        self.device = device
+
+        self.model.load_state_dict(
+            torch.load(weights_path, weights_only=False, map_location=self.model.device))
+        self.model.eval()

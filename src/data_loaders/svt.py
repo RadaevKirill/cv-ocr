@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ElementTree
 
+import torch
 from torch.utils.data import Dataset
 from PIL import Image
 
@@ -38,10 +39,13 @@ class ImageDataset(Dataset):
         image = Image.open(self.img_dir + el).convert("L")
         anns = self.anns[el]
 
+        anns = [[ann[0] / image.size[0], ann[1] / image.size[1], ann[2] / image.size[0], ann[3] / image.size[1]] for ann in anns]
+
+
         if self.transform:
             image = self.transform(image)
-            
-        return image, anns
+
+        return image, torch.tensor(anns[0])
 
 
 if __name__ == "__main__":

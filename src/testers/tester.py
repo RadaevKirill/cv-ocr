@@ -13,7 +13,6 @@ class Tester:
             torch.load(weights_path, map_location=self.device, weights_only=False))
         self.model.eval()
 
-    
 
     def infer(self, image_path: str):
         image = Image.open(image_path).convert("L")

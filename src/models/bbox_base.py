@@ -1,3 +1,4 @@
+import torch
 import torch.nn as nn
 
 
@@ -6,7 +7,7 @@ class BboxBase(nn.Module):
         super(BboxBase, self).__init__()
 
         self.net = nn.Sequential(
-            nn.Conv2d(3, 32, 3, padding=1),
+            nn.Conv2d(1, 32, 3, padding=1),
             nn.ReLU(),
             nn.MaxPool2d(2),
 
@@ -30,3 +31,10 @@ class BboxBase(nn.Module):
 
     def forward(self, x):
         return self.net(x)
+
+
+if __name__ == "__main__":
+    model = BboxBase()
+    x = torch.randn(1, 1, 32, 32)
+    output = model(x)
+    print(output)

@@ -2,7 +2,7 @@ import torch
 from PIL import Image
 
 
-class ModelTester:
+class Tester:
     def __init__(self, model, weights_path, device, transform, idx_to_class=None):
         self.model = model
         self.device = device
@@ -10,9 +10,10 @@ class ModelTester:
         self.idx_to_class = idx_to_class or {}
 
         self.model.load_state_dict(
-            torch.load(weights_path, map_location=self.device, weights_only=False)
-        )
+            torch.load(weights_path, map_location=self.device, weights_only=False))
         self.model.eval()
+
+    
 
     def infer(self, image_path: str):
         image = Image.open(image_path).convert("L")

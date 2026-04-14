@@ -19,7 +19,6 @@ class OcrBase(nn.Module):
 
         self.pool = nn.MaxPool2d(2, 2)
 
-        # 32x32 -> 16x16 -> 8x8 -> 4x4
         self.fc1 = nn.Linear(128 * 4 * 4, 256)
         self.dropout = nn.Dropout(0.5)
         self.fc2 = nn.Linear(256, num_classes)
